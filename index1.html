@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Late Monthsary, Shems ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: radial-gradient(circle, #fff1f5, #ffc2d5, #e995b2);
+}
+
+.card {
+    width: min(95vw, 850px);
+    height: min(94vh, 720px);
+    min-height: 580px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fffafd, #ffe8f0);
+    box-shadow: 0 20px 80px #a92b5555;
+    border: 1px solid white;
+}
+
+.header {
+    text-align: center;
+    padding: 25px 10px 0;
+    position: relative;
+    z-index: 5;
+}
+
+.header h1 {
+    font-size: clamp(26px, 5vw, 39px);
+    color: #a81743;
+    font-style: italic;
+    text-shadow: 0 3px 15px #ffb2c8;
+}
+
+.header p {
+    margin-top: 8px;
+    color: #c66d89;
+    font-size: 14px;
+}
+
+.scene {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+}
+
+/* CUPID */
+
+.cupid {
+    position: absolute;
+    width: 310px;
+    height: 330px;
+    left: 3%;
+    top: 35px;
+    z-index: 5;
+    animation: cupidFloat 3s ease-in-out infinite;
+}
+
+.wing {
+    transform-origin: 130px 130px;
+    animation: wingFlap 1.5s ease-in-out infinite;
+}
+
+@keyframes wingFlap {
+    0%,100% { transform: rotate(0); }
+    50% { transform: rotate(-9deg); }
+}
+
+@keyframes cupidFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* ARROW */
+
+.arrow {
+    position: absolute;
+    width: 145px;
+    height: 25px;
+    left: 235px;
+    top: 200px;
+    z-index: 8;
+    opacity: 0;
+}
+
+.arrow svg {
+    width: 100%;
+    filter: drop-shadow(0 0 7px #ff386b);
+}
+
+.arrow.shoot {
+    animation: arrowFlight 1.25s ease-in forwards;
+}
+
+@keyframes arrowFlight {
+    0% {
+        opacity: 1;
+        transform: translate(0,0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(330px,-12px);
+    }
+}
+
+/* HEART */
+
+#heart {
+    position: absolute;
+    width: 310px;
+    height: 280px;
+    right: 5%;
+    top: 40px;
+}
+
+.tiny-heart {
+    position: absolute;
+    color: #d20d43;
+    font-size: 15px;
+    opacity: 0;
+    transform: scale(0);
+    filter: drop-shadow(0 1px 4px #ff799c);
+}
+
+#heart.show .tiny-heart {
+    animation: heartForm .7s ease forwards;
+    animation-delay: var(--delay);
+}
+
+.tiny-heart:nth-child(3n) {
+    color: #ff507b;
+}
+
+@keyframes heartForm {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-90deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* NAME */
+
+.name {
+    position: absolute;
+    top: 315px;
+    width: 100%;
+    text-align: center;
+    font-size: 43px;
+    letter-spacing: 12px;
+    font-weight: bold;
+    color: #b50e48;
+    opacity: 0;
+    text-shadow: 0 0 15px #ff9ab7;
+}
+
+.name.show {
+    animation: nameReveal 2s ease forwards;
+}
+
+@keyframes nameReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.8);
+        letter-spacing: 20px;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        letter-spacing: 9px;
+    }
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    position: absolute;
+    width: 100%;
+    bottom: 15px;
+    display: flex;
+    justify-content: center;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope-area.show {
+    animation: envelopeEnter 1.5s ease forwards;
+    pointer-events: auto;
+}
+
+@keyframes envelopeEnter {
+    from {
+        opacity: 0;
+        transform: translateY(100px) scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.envelope {
+    position: relative;
+    width: 210px;
+    height: 135px;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 12px #bc628355);
+    transition: transform .3s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px) scale(1.04);
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: #f5b5ca;
+    border-radius: 7px;
+}
+
+.env-paper {
+    position: absolute;
+    width: 180px;
+    height: 110px;
+    left: 15px;
+    bottom: 8px;
+    background: #fffaf0;
+    border-radius: 5px;
+    transition: transform 1s;
+}
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f8c4d3, #e995b2);
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 5px;
+    z-index: 3;
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background: #f4a8c0;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 4;
+}
+
+.seal {
+    position: absolute;
+    top: 49px;
+    left: 85px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d5a34c, #fff0a6, #ad7730);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #9e2246;
+    font-size: 21px;
+    z-index: 5;
+    box-shadow: 0 2px 8px #9d5a5480;
+}
+
+.envelope-label {
+    position: absolute;
+    width: 100%;
+    top: 143px;
+    text-align: center;
+    color: #ad4669;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* OPEN LETTER */
+
+.letter-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: rgba(76, 22, 43, .55);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .5s;
+}
+
+.letter-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter {
+    position: relative;
+    width: min(100%, 570px);
+    max-height: 88%;
+    overflow-y: auto;
+    padding: 35px 30px;
+    background:
+        linear-gradient(rgba(255,252,242,.96),rgba(255,248,239,.98));
+    border: 2px solid #dfbd88;
+    outline: 5px solid #f8e6d1;
+    border-radius: 5px;
+    box-shadow: 0 15px 60px #3a122b70;
+    transform: translateY(70px) scale(.85);
+    transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.letter-overlay.open .letter {
+    transform: translateY(0) scale(1);
+}
+
+.letter::before {
+    content: "❦";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #c18a50;
+    font-size: 26px;
+}
+
+.letter-top {
+    text-align: center;
+    margin-top: 12px;
+    margin-bottom: 23px;
+}
+
+.letter-top h2 {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: clamp(30px, 6vw, 43px);
+    color: #a52c50;
+    font-weight: normal;
+}
+
+.letter-top p {
+    color: #b58a70;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+.letter-body {
+    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    color: #67404a;
+    font-size: 16px;
+    line-height: 1.9;
+    text-align: left;
+    white-space: pre-line;
+}
+
+.letter-body .greeting {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    color: #bd4168;
+    font-size: 26px;
+}
+
+.letter-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #ae345b;
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 30px;
+}
+
+.letter-footer small {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #b58a70;
+    margin-top: 8px;
+}
+
+.close-letter {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 25px;
+    border: 1px solid #dba1b3;
+    border-radius: 25px;
+    background: #f9e1e9;
+    color: #a52c50;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+/* HEART PARTICLES */
+
+.particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 15;
+    font-size: 20px;
+    animation: explosion 1.8s ease-out forwards;
+}
+
+@keyframes explosion {
+    0% {
+        opacity: 1;
+        transform: translate(0,0) scale(.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x),var(--y)) scale(1.7);
+    }
+}
+
+/* FLOATING HEARTS */
+
+.floating {
+    position: absolute;
+    bottom: -35px;
+    color: #f05c87;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0);
+    }
+    20% { opacity: .7; }
+    100% {
+        opacity: 0;
+        transform: translateY(-750px) rotate(35deg);
+    }
+}
+
+.controls {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    z-index: 25;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#c9184a,#ff477e);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #e91e6370;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+@media(max-width: 600px) {
+    .cupid {
+        left: -65px;
+        transform: scale(.75);
+        transform-origin: top left;
+    }
+
+    #heart {
+        right: -80px;
+        transform: scale(.75);
+        transform-origin: top right;
+    }
+
+    .arrow {
+        left: 140px;
+    }
+
+    .name {
+        top: 300px;
+        font-size: 34px;
+    }
+
+    .scene {
+        height: 400px;
+    }
+
+    .letter {
+        padding: 32px 22px;
+    }
+
+    .letter-body {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+<div class="header">
+    <h1>Heart Of Love</h1>
+    <p>A special letter for someone special ♡</p>
+</div>
+
+<div class="scene" id="scene">
+
+<!-- CUPID CHARACTER -->
+<svg class="cupid" viewBox="0 0 310 330"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+<linearGradient id="skin" x2="0" y2="1">
+<stop stop-color="#ffe0bd"/>
+<stop offset="1" stop-color="#eeb58d"/>
+</linearGradient>
+
+<linearGradient id="gold">
+<stop stop-color="#fff0a6"/>
+<stop offset=".5" stop-color="#dba33d"/>
+<stop offset="1" stop-color="#fff0ad"/>
+</linearGradient>
+</defs>
+
+<!-- WINGS -->
+<g class="wing" fill="#fff" stroke="#d6b9cb" stroke-width="1.5">
+<path d="M130 130 C75 50 5 30 18 110
+C-5 155 35 210 105 193
+C80 170 95 150 130 130Z"/>
+<path d="M110 130 Q38 58 28 99 Q65 95 110 130Z"/>
+<path d="M104 146 Q32 112 42 151 Q68 145 104 146Z"/>
+<path d="M100 161 Q55 145 58 175 Q83 169 100 161Z"/>
+<path d="M96 177 Q72 171 80 191 Q91 188 96 177Z"/>
+</g>
+
+<!-- BODY -->
+<path d="M130 190 Q108 218 115 265
+Q160 292 197 257 L177 190Z"
+fill="#fff7ec" stroke="#d8a9b6" stroke-width="2"/>
+
+<path d="M139 195 Q158 220 171 195"
+fill="none" stroke="#dca84d" stroke-width="4"/>
+
+<!-- LEGS -->
+<path d="M126 256 Q113 280 98 286 L88 296
+Q100 310 120 296 L145 272Z"
+fill="url(#skin)" stroke="#bb866c" stroke-width="2"/>
+
+<path d="M168 258 Q183 279 196 280 L210 289
+Q205 303 183 294 L157 276Z"
+fill="url(#skin)" stroke="#bb866c" stroke-width="2"/>
+
+<!-- NECK -->
+<path d="M137 171 L138 196 Q151 210 169 191 L163 169Z"
+fill="url(#skin)"/>
+
+<!-- FACE -->
+<ellipse cx="151" cy="139" rx="40" ry="47"
+fill="url(#skin)" stroke="#c18d71" stroke-width="1.5"/>
+
+<ellipse cx="111" cy="145" rx="8" ry="12" fill="#edb994"/>
+<ellipse cx="190" cy="145" rx="8" ry="12" fill="#edb994"/>
+
+<!-- HAIR -->
+<g fill="#e6ae42" stroke="#b77d2c" stroke-width="1.5">
+<path d="M111 137 Q88 112 112 90
+Q102 61 133 71 Q143 42 164 66
+Q190 48 192 83 Q220 91 195 125
+L185 142 Q180 111 165 106
+Q143 126 111 137Z"/>
+<circle cx="111" cy="100" r="15"/>
+<circle cx="130" cy="79" r="16"/>
+<circle cx="155" cy="72" r="16"/>
+<circle cx="180" cy="86" r="17"/>
+<circle cx="197" cy="106" r="13"/>
+</g>
+
+<!-- FACE -->
+<ellipse cx="137" cy="143" rx="4" ry="6" fill="#59423e"/>
+<ellipse cx="166" cy="143" rx="4" ry="6" fill="#59423e"/>
+<path d="M145 161 Q153 168 161 160"
+stroke="#ad625d" stroke-width="2" fill="none"/>
+<ellipse cx="128" cy="157" rx="8" ry="4" fill="#f59a9e" opacity=".5"/>
+<ellipse cx="177" cy="157" rx="8" ry="4" fill="#f59a9e" opacity=".5"/>
+
+<!-- ARMS -->
+<path d="M179 196 Q209 177 222 163"
+stroke="url(#skin)" stroke-width="15" fill="none"
+stroke-linecap="round"/>
+<circle cx="222" cy="163" r="8" fill="#f0c09b"/>
+
+<path d="M127 198 Q115 180 115 168"
+stroke="#eebd98" stroke-width="13" fill="none"
+stroke-linecap="round"/>
+
+<!-- BOW -->
+<g fill="none" stroke="url(#gold)" stroke-width="5">
+<path d="M232 105 Q290 160 232 224"/>
+<path d="M232 105 L232 224" stroke="#9b6b3b" stroke-width="1.5"/>
+</g>
+
+<!-- CROWN -->
+<path d="M127 103 L132 91 L144 99 L155 87
+L168 99 L180 90 L184 109Z"
+fill="url(#gold)" stroke="#a97a34" stroke-width="2"/>
+
+<circle cx="155" cy="95" r="4" fill="#e95b80"/>
+
+</svg>
+
+<!-- ARROW -->
+<div class="arrow" id="arrow">
+<svg viewBox="0 0 145 25">
+<path d="M0 12 H125" stroke="#9c6a37" stroke-width="3"/>
+<path d="M125 12 L108 3 L111 12 L108 21Z" fill="#b57a40"/>
+<path d="M0 12 L13 3 L9 12 L13 21Z" fill="#e4b95d"/>
+</svg>
+</div>
+
+<!-- HEART -->
+<div id="heart"></div>
+
+<!-- NAME -->
+<div class="name" id="name">S H E M S ♡</div>
+
+<!-- ENVELOPE -->
+<div class="envelope-area" id="envelopeArea">
+
+    <div>
+        <div class="envelope" onclick="openLetter()">
+
+            <div class="env-back"></div>
+            <div class="env-paper"></div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="seal">♥</div>
+
+        </div>
+
+        <p class="envelope-label">
+            A special letter for you · Click to open
+        </p>
+    </div>
+
+</div>
+
+</div>
+
+<!-- REPLAY BUTTON -->
+<div class="controls">
+    <button onclick="startAnimation()">🏹 Shoot Again</button>
+</div>
+
+<!-- LOVE LETTER MODAL -->
+<div class="letter-overlay" id="letterOverlay">
+
+    <div class="letter">
+
+        <div class="letter-top">
+            <h2>To My Dearest Love</h2>
+            <p>Happy Late Monthsary</p>
+        </div>
+
+        <div class="letter-body">
+            <span class="greeting">Hi babyy,</span>
+
+langga, asawa, mahal o kung ano man tawag ko sayo happy late monthsarry po, mahal na mahal kita baby ko sorry kung may mga araw na hindi tayo nag kakaindtidhan pero sana lagi mong tatandaan babyyy na mahal na mahal kita higit pa sa sarili ko, sana ikaw na hanggang dulo mahalin mo lang ako babyy mamahalin din kita 100x pa sa pinapakita mo, sa rs na to babyyy sana hindi na tayo maging mag pataasan ng pride sana lagi tayong nag kakaunawaan, yun lamang babyy ko again happy late monthsarry po
+        </div>
+
+        <div class="letter-footer">
+            Forever Yours ♡
+            <small>WITH ALL MY LOVE</small>
+        </div>
+
+        <button class="close-letter" onclick="closeLetter()">
+            Close Letter ♥
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+const heart = document.getElementById("heart");
+const arrow = document.getElementById("arrow");
+const nameText = document.getElementById("name");
+const envelopeArea = document.getElementById("envelopeArea");
+const letterOverlay = document.getElementById("letterOverlay");
+const scene = document.getElementById("scene");
+
+let timers = [];
+
+function later(fn, delay) {
+    timers.push(setTimeout(fn, delay));
+}
+
+function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+}
+
+// CREATE HEART SHAPE
+
+function createHeart() {
+
+    heart.innerHTML = "";
+
+    let points = [];
+
+    for(let y=-1.3; y<=1.3; y+=.13) {
+        for(let x=-1.3; x<=1.3; x+=.13) {
+
+            let formula =
+            Math.pow(x*x+y*y-1,3) -
+            x*x*Math.pow(y,3);
+
+            if(formula <= 0) {
+                points.push({x,y});
+            }
+        }
+    }
+
+    points.sort((a,b)=>a.y-b.y || a.x-b.x);
+
+    points.forEach((point,index)=>{
+
+        let small = document.createElement("span");
+
+        small.className = "tiny-heart";
+        small.textContent = "♥";
+
+        small.style.left = (50+point.x*36)+"%";
+        small.style.top = (50-point.y*36)+"%";
+
+        small.style.setProperty(
+            "--delay",(index*.009)+"s"
+        );
+
+        heart.appendChild(small);
+    });
+}
+
+// HEART EXPLOSION
+
+function explosion() {
+
+    for(let i=0;i<45;i++){
+
+        let particle = document.createElement("span");
+
+        particle.className = "particle";
+        particle.textContent =
+            Math.random()>.5 ? "❤️" : "💗";
+
+        particle.style.left = "78%";
+        particle.style.top = "160px";
+
+        particle.style.setProperty(
+            "--x",(Math.random()*380-190)+"px"
+        );
+
+        particle.style.setProperty(
+            "--y",(Math.random()*300-150)+"px"
+        );
+
+        scene.appendChild(particle);
+
+        later(()=>particle.remove(),1900);
+    }
+}
+
+// MAIN ANIMATION
+
+function startAnimation() {
+
+    clearTimers();
+
+    closeLetter();
+
+    arrow.classList.remove("shoot");
+    heart.classList.remove("show");
+    nameText.classList.remove("show");
+    envelopeArea.classList.remove("show");
+
+    document.querySelectorAll(".particle").forEach(p=>p.remove());
+
+    createHeart();
+
+    void arrow.offsetWidth;
+
+    // Cupid releases arrow
+    later(()=>{
+        arrow.classList.add("shoot");
+    },500);
+
+    // Heart appears
+    later(()=>{
+        heart.classList.add("show");
+        explosion();
+    },1750);
+
+    // Name appears
+    later(()=>{
+        nameText.classList.add("show");
+    },3100);
+
+    // Envelope appears
+    later(()=>{
+        envelopeArea.classList.add("show");
+    },4300);
+}
+
+// OPEN LETTER
+
+function openLetter() {
+
+    letterOverlay.classList.add("open");
+
+}
+
+// CLOSE LETTER
+
+function closeLetter() {
+
+    letterOverlay.classList.remove("open");
+
+}
+
+// BACKGROUND FLOATING HEARTS
+
+function backgroundHearts() {
+
+    const h = document.createElement("span");
+
+    h.className = "floating";
+    h.textContent = Math.random()>.5 ? "♥" : "♡";
+
+    h.style.left = Math.random()*100+"%";
+    h.style.fontSize = (12+Math.random()*25)+"px";
+    h.style.animationDuration = (5+Math.random()*6)+"s";
+
+    document.getElementById("card").appendChild(h);
+
+    setTimeout(()=>h.remove(),11000);
+}
+
+setInterval(backgroundHearts,450);
+
+// INITIALIZE
+
+createHeart();
+
+window.addEventListener("load",()=>{
+    setTimeout(startAnimation,1200);
+});
+
+</script>
+
+</body>
+</html>
